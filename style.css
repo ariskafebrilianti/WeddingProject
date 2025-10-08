@@ -1,0 +1,447 @@
+/* General Body Styles */
+/* General Body Styles */
+:root {
+  --darkest-blue: #003249;
+  --medium-blue: #007EA7;
+  --lighter-blue: #80CED7;
+  --lightest-blue: rgb(154, 209, 212);
+  --grey-blue: #CCDBDC;
+  --white: #ffffff;
+  --text-primary: #333333;
+}
+
+body {
+    font-family: 'Playfair Display', sans-serif;
+    color: hsl(210, 20%, 25%);
+}
+
+p {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Base Section Styling */
+section {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Navigation Bar --- */
+#navbar {
+    transition: background-color 0.4s ease, padding 0.4s ease;
+}
+
+#navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#navbar .navbar-brand, #navbar .nav-link {
+    color: var(--darkest-blue) !important;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: #007EA7 !important; /* Warna saat cursor di atasnya */
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    padding: 0; /* Override base section padding */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('pic/Couple_Dashboard.png') no-repeat center center/cover;
+}
+
+.hero-section .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(228, 232, 235, 0.85);
+    z-index: 1;
+}
+
+.content-container {
+    position: relative;
+    z-index: 2;
+}
+
+.logo-image {
+    width: 90px;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.couple-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 6rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    margin: 1rem 0;
+}
+
+.btn-invitation {
+    background-color: #f5f0f0; border: 1px solid #ddd;
+    border-radius: 50px; padding: 12px 40px; color: #5c5c5c;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    font-family: 'Playfair Display', serif; font-weight: 700;
+}
+
+.btn-invitation:hover {
+    background-color: #ffffff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    color: #384a5c;
+}
+
+/* --- Countdown --- */
+.simply-section {     
+    background-color: rgba(255, 255, 255, 0.5); /* Latar belakang putih transparan */
+    width: 130px;  /* Lebar box */
+    height: 130px; /* Tinggi box */
+    border-radius: 50%; /* Membuat bentuk menjadi lingkaran */
+    margin: 0 10px; /* Memberi jarak antar lingkaran */
+    /* Menata angka & teks agar di tengah lingkaran */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.simply-amount {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem; /* Ukuran font disesuaikan agar pas di dalam lingkaran */
+    font-weight: normal;
+    color: #384a5c;
+    line-height: 1; /* Menghapus spasi vertikal ekstra dari font */
+ }
+.simply-word { 
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #384a5c;
+ }
+
+/* --- Couple Section --- */
+.couple-section {
+    background-color: #f8f9fa;
+    background: url('pic/Couple_desktop.svg') no-repeat center center/cover;
+}
+
+.couple-photo {
+    position: absolute;
+    bottom: 0;
+    max-width: 300px;
+    z-index: 2;
+}
+.groom-photo { left: 0; }
+.bride-photo { right: 0; }
+
+.arabic-text {
+    font-size: 2.5rem;
+    font-family: 'Lateef', serif;
+}
+.couple-fullname {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #005f73;
+}
+.ampersand {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: #94d2bd;
+    margin: 1rem 0;
+}
+
+.fixed-background-wrapper {
+    position: relative; /* Diperlukan untuk positioning elemen di dalamnya */
+    /* Menggunakan background dari event-section */
+    background: linear-gradient(to bottom, var(--white), var(--grey-blue));
+} 
+
+/* -- Style untuk Wrapper Background Tetap -- */
+
+.fixed-background-wrapper {
+    position: relative; /* Wajib untuk positioning elemen di dalamnya */
+    /* Terapkan background yang kamu inginkan di sini */
+    background: url('pic/bg.png') repeat center center/cover;
+    background-color: rgba(228, 232, 235, 0.65);
+}
+
+/* -- Style untuk Hiasan Sudut yang Tetap (Fixed) -- */
+.corner-fixed {
+    position: fixed; /* KUNCI UTAMA: membuat elemen menempel di layar */
+    width: 250px;
+    height: auto;
+    z-index: 1; /* Lapisan 1: Di atas background, di bawah konten */
+}
+
+.corner-fixed.top-left {
+    top: 25px;
+    left: 25px;
+}
+
+.corner-fixed.bottom-right {
+    bottom: 25px;
+    right: 25px;
+    transform: rotate(180deg);
+}
+
+/* -- Membuat Section di Dalam Wrapper Menjadi Transparan -- */
+.fixed-background-wrapper section,
+.fixed-background-wrapper footer {
+    /* Hapus background asli agar background wrapper terlihat */
+    background: transparent !important; 
+    
+    /* Pastikan konten berada di atas hiasan sudut */
+    position: relative; 
+    z-index: 2; /* Lapisan 2: Konten */
+}
+
+/* RSVP Section */
+.rsvp-section {
+    position: relative;
+    padding: 100px 0;
+    color: var(--darkest-blue);
+    /* GANTI PATH GAMBAR LATAR INI */
+    /* background: url('pic/roses-background.jpg') no-repeat center center/cover; */
+    overflow: hidden;
+}
+
+.rsvp-section .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.rsvp-section .content-container {
+    position: relative;
+    z-index: 2;
+}
+
+.rsvp-text {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-rsvp {
+    background-color: rgba(204, 219, 220, 0.7); /* --grey-blue with opacity */
+    border: 1px solid var(--grey-blue);
+    border-radius: 50px;
+    padding: 10px 30px;
+    color: var(--darkest-blue);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.btn-rsvp:hover {
+    background-color: var(--grey-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Celebration, Wishes, & Footer Sections --- */
+/* .celebration-section, .wishes-section, .footer-section {
+    background: url('pic/bg.png') repeat center center/cover;
+    background-color: rgba(255, 255, 255, 0.7); 
+} */
+
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+}
+.map-container {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-top: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20px; /* Atur lengkungan sudut sesuai keinginan */
+    overflow: hidden;    /* Sembunyikan bagian iframe yang keluar dari radius */
+}
+
+/* --- Wishes Form --- */
+.wishes-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+.wishes-form .form-control {
+    border-radius: 0;
+    border: 1px solid #ccc;
+    padding: 1rem;
+}
+.wishes-form .form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 95, 115, 0.25);
+    border-color: #005f73;
+}
+#couple .content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: baseline;
+}
+
+/* .couple-details img {
+    min-height: 100vh;
+    object-fit: cover;
+} */
+/* --- Gallery Section --- */
+.gallery-section {
+    min-height: 400px;
+    /* background: url('pic/bg.png') no-repeat center center/cover; */
+}
+
+.footer-section {
+    /* Atur warna latar semi-transparan sesuai Figma */
+    background-color: rgba(154, 209, 212, 0.85); /* Warna --lightest-blue */
+
+    /* Efek blur kaca buram (frosted glass) */
+    -webkit-backdrop-filter: blur(40px); /* Sesuai nilai blur di Figma */
+    backdrop-filter: blur(40px);
+
+    /* Padding dan properti lain agar tetap rapi */
+    padding: 60px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content p,
+.footer-content h2.couple-names-footer {
+    color: var(--darkest-blue); /* Pastikan warna teks kontras */
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5); /* Bayangan agar mudah dibaca */
+    background: none; /* Hapus background jika masih ada */
+}
+.couple-names-footer {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #333;
+}
+
+/* --- Corner Decorations ---*/
+.corner-decoration {
+    position: absolute; 
+    width: 250px; 
+    height: 
+    auto; z-index: 3;
+}
+.top-left { top: 25px; left: 25px; }
+.bottom-right { bottom: 25px; right: 25px; transform: rotate(180deg); }
+
+/* -- Style untuk Kolase Foto -- */
+
+/* Container utama untuk galeri */
+.photo-collage {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Membuat 4 kolom dengan lebar sama */
+    grid-auto-rows: 250px; /* Setiap baris akan memiliki tinggi 250px */
+    gap: 10px; /* Jarak antar foto */
+    margin-top: 2rem;
+}
+
+/* Style umum untuk setiap item & gambar di dalamnya */
+.collage-item {
+    overflow: hidden; /* Memastikan gambar tidak keluar dari kotaknya */
+    border-radius: 10px;
+}
+
+.collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Membuat gambar mengisi kotak tanpa distorsi */
+    transition: transform 0.4s ease;
+}
+
+.collage-item img:hover {
+    transform: scale(1.1); /* Efek zoom saat cursor di atas gambar */
+}
+
+
+/* -- Penempatan Setiap Foto di dalam Grid -- */
+/* Foto 1 (Besar) */
+.collage-item-1 {
+    grid-column: span 2; /* Mengambil 2 kolom */
+    grid-row: span 2; /* Mengambil 2 baris */
+}
+
+/* Foto 3 (Tinggi) */
+.collage-item-3 {
+    grid-row: span 2; /* Mengambil 2 baris */
+}
+
+/* Foto 5 (Lebar) */
+.collage-item-5 {
+    grid-column: span 2; /* Mengambil 2 kolom */
+}
+
+
+/* -- Membuat Kolase Responsif untuk Mobile -- */
+@media (max-width: 768px) {
+    .photo-collage {
+        grid-template-columns: 1fr; /* Di mobile, hanya ada 1 kolom */
+        grid-auto-rows: 300px; /* Tinggi baris di mobile */
+    }
+
+    /* Reset semua penempatan khusus di mobile */
+    .collage-item-1,
+    .collage-item-2,
+    .collage-item-3,
+    .collage-item-4,
+    .collage-item-5,
+    .collage-item-6,
+    .collage-item-7,
+    .collage-item-8 {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+.full-height-section {
+    min-height: 100vh; /* Menggunakan min-height agar lebih fleksibel */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Responsive for Mobile --- */
+@media (max-width: 768px) {
+    .couple-names { font-size: 4rem; }
+    .couple-photo {
+        position: static; /* Reset position */
+        display: block;
+        margin: 20px auto;
+        max-width: 200px;
+    }
+    .groom-photo { order: 1; }
+    .bride-photo { order: 3; }
+    .couple-details { order: 2; }
+    .couple-section .container {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* Class untuk menyembunyikan navbar */
+.navbar-hidden {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Class untuk menampilkan navbar */
+.navbar-visible {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
